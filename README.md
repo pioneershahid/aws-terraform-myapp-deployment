@@ -32,17 +32,18 @@ Instead of just clicking around in the AWS Web Console, everything in this proje
    - Orchestrated through an automated **Jenkins** pipeline with **SonarQube** code quality checks.
 
 ---
-
 ## 📐 Architecture Overview
 
 ```mermaid
 flowchart TD
+
     subgraph TrackA["Track A: Serverless Architecture (Zero Server Maintenance)"]
         UserA[User / Browser] -->|HTTPS| CF[AWS CloudFront CDN]
         CF -->|Static Assets| S3[Private Amazon S3 Bucket]
         UserA -->|POST /calculate| APIGW[Amazon API Gateway v2]
         APIGW -->|Trigger| Lambda[AWS Lambda (Python 3.11)]
         Lambda -->|Write result| DDB[(Amazon DynamoDB Table)]
+
         GHA[GitHub Actions CI/CD] -->|TFLint + Checkov + Sonar| TF_A[Terraform Apply]
         TF_A -->|Deploys & Updates| S3
         TF_A -->|Deploys| APIGW
@@ -54,14 +55,15 @@ flowchart TD
         EC2 -->|Reverse Proxy| Nginx[Nginx Web Server]
         Nginx -->|Port 5000| Gunicorn[Gunicorn / Flask App]
         Gunicorn -->|Local Storage| DB[(SQLite Database)]
+
         Jenkins[Jenkins Pipeline] -->|SonarQube Quality Gate| TF_B[Terraform Provisioning]
         TF_B -->|VPC + Subnet + Security Group + EC2| EC2
+
         Jenkins -->|Ansible Playbook| Ansible[Ansible Orchestration]
         Ansible -->|Configure & Deploy| Nginx
         Ansible -->|Configure & Start| Gunicorn
     end
 ```
-
 ---
 
 ## 🔍 Track Comparison
