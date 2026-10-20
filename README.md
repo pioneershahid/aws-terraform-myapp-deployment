@@ -8,9 +8,9 @@
 
 Welcome to my DevOps & Cloud Engineering hands-on project! 👋 
 
-This repository documents my journey taking a simple web application (**"To the Power of Math!"**) and deploying it onto Amazon Web Services (AWS) using industry-standard tools: **Terraform**, **Ansible**, **GitHub Actions**, **Jenkins**, and **SonarQube/SonarCloud**.
+This repository documents my journey taking a simple web application (**"To the Power of Math!"**) and deploying it onto Amazon Web Services (AWS) using tools: **Terraform**, **Ansible**, **GitHub Actions**, **Jenkins**, and **SonarQube/SonarCloud**.
 
-To demonstrate both modern cloud architectures and foundational enterprise practices, I created **two different deployment tracks**— designed to run at **$0.00 infrastructure cost**.
+To demonstrate both cloud architectures and foundational practices, I created **two different deployment tracks**— designed to run at **$0.00 infrastructure cost**.
 
 ---
 
@@ -21,7 +21,7 @@ The application is a simple interactive calculator that computes `base ^ exponen
 Instead of just clicking around in the AWS Web Console, everything in this project is automated using **Infrastructure as Code (IaC)** and **automated CI/CD pipelines**:
 
 1. **Track A (Modern Serverless Track)**:
-   - Built for the modern cloud: no servers to manage or patch.
+   - Built for the cloud: no servers to manage or patch.
    - Uses S3, CloudFront CDN, API Gateway, AWS Lambda (Python), and DynamoDB.
    - Automated with **GitHub Actions**, with built-in security scans (Checkov, TFLint, SonarCloud).
 
