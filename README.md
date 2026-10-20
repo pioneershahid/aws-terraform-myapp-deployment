@@ -10,7 +10,7 @@ Welcome to my DevOps & Cloud Engineering hands-on project! 👋
 
 This repository documents my journey taking a simple web application (**"To the Power of Math!"**) and deploying it onto Amazon Web Services (AWS) using industry-standard tools: **Terraform**, **Ansible**, **GitHub Actions**, **Jenkins**, and **SonarQube/SonarCloud**.
 
-To demonstrate both modern cloud architectures and foundational enterprise practices, I created **two different deployment tracks**—engineered specifically to run at **$0.00 infrastructure cost**.
+To demonstrate both modern cloud architectures and foundational enterprise practices, I created **two different deployment tracks**— designed to run at **$0.00 infrastructure cost**.
 
 ---
 
