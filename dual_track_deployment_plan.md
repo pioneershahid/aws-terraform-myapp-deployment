@@ -1,3 +1,20 @@
+Key Highlights of the Strategy:
+Track A (Modern Cloud-Native & Serverless):
+
+Stack: S3 + CloudFront + API Gateway + AWS Lambda + DynamoDB.
+CI/CD & Governance: GitHub Actions with SonarCloud, TFLint, and Checkov security scanning.
+Value: Demonstrates zero-cost, high-scale modern cloud engineering.
+Track B (Enterprise Infrastructure & Configuration Management):
+
+Stack: AWS VPC + EC2 + Application Load Balancer + Nginx reverse proxy.
+IaC & Config: Provisioned with Terraform, configured & hardened using Ansible playbooks and roles.
+CI/CD & Governance: Jenkins pipeline (Jenkinsfile) integrated with SonarQube code quality gates and automated deployment.
+Value: Demonstrates traditional enterprise DevOps and configuration management skills.
+Once you approve the plan, we will proceed immediately with Phase 1 (App refactoring & backend logic) and Phase 2 (Track A Serverless implementation)!
+
+
+
+
 # Architectural Assessment & Implementation Plan: AWS Portfolio Deployment
 
 ## 1. Executive Summary & Repository Assessment

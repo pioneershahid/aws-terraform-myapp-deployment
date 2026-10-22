@@ -32,6 +32,17 @@ Instead of just clicking around in the AWS Web Console, everything in this proje
    - Orchestrated through an automated **Jenkins** pipeline with **SonarQube** code quality checks.
 
 ---
+
+
+---
+## Deployment architecture
+- Frontend - Static HTML, CSS, JavaScript · S3
+- Amazon CloudFront - HTTPS delivery using private S3 origin access
+- API Gateway HTTP API - POST /calculate
+- AWS Lambda — Python 3.11
+- Amazon DynamoDB - Math calculation records · partition key ID (String)
+
+---
 ## 📐 Architecture Overview
 
 ```mermaid
