@@ -12,7 +12,6 @@ This guide explains how to manually deploy the serverless application described 
 - **AWS IAM** grants Lambda permission to write logs and access the DynamoDB table.
 - **Amazon CloudWatch Logs** stores Lambda execution logs.
 
-> Manual deployment creates resources separately. Do not deploy this stack with Terraform at the same time unless you have deliberately planned separate resource names and environments.
 
 ## 2. Prerequisites
 
@@ -39,7 +38,7 @@ S3 bucket names must be globally unique. Add a short random suffix, for example 
 3. Partition key: `ID`, type **String**.
 4. Select **On-demand** (`PAY_PER_REQUEST`) capacity.
 5. Create the table and wait until its status is **Active**.
-6. Open the table's **Additional settings** and leave point-in-time recovery disabled if matching the supplied Terraform configuration. For production data, consider enabling it.
+6. Open the table's **Additional settings** and leave point-in-time recovery disabled (if matching the Terraform configuration).
 
 The Lambda code must write items with an `ID` string attribute. Confirm the attribute names and data types used in `lambda_function.py` match this table schema.
 
@@ -181,7 +180,7 @@ If the frontend calls the API, configure it to use the API Gateway invoke URL fr
 4. Default root object: `index.html`.
 5. Viewer protocol policy: **Redirect HTTP to HTTPS**.
 6. Allow `GET`, `HEAD`, and optionally `OPTIONS`; cache `GET` and `HEAD`.
-7. For a single-page app, configure the needed error handling only if appropriate. The Terraform example maps 403 to `/index.html` with a 200 response; this is convenient for client-side routes but can also mask genuine missing-file/permission errors.
+7. For a single-page app, configure the needed error handling only if appropriate (for example, The Terraform deployment maps 403 to `/index.html` with a 200 response; this is convenient for client-side routes but can also mask genuine missing-file/permission errors.)
 8. Create the distribution and wait until its status is **Deployed**.
 
 ### Allow CloudFront to read from S3
@@ -251,7 +250,7 @@ Copy the CloudFront **Distribution domain name**, for example `dxxxxxxxxxxxxx.cl
 - Set CloudWatch log retention to a suitable period and consider alarms for errors and unexpected usage.
 - `PAY_PER_REQUEST` avoids provisioned DynamoDB capacity, but reads/writes and storage can still incur charges.
 - Lambda, API Gateway, CloudFront, S3, data transfer, logs, and other AWS services may incur costs. Free-tier eligibility and quotas vary by account, date, region, and usage; do not assume the entire stack is free.
-- The Terraform S3 bucket has `force_destroy = true`. This is destructive when Terraform deletes the bucket; manual S3 deletion should also be done only when its contents are no longer needed.
+- The Terraform S3 bucket has `force_destroy = true`. Manual S3 deletion should also be done only when its contents are no longer needed.
 
 ## 14. Manual deployment checklist
 

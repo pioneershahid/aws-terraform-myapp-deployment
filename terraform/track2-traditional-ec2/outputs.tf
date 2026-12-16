@@ -10,7 +10,8 @@ output "public_ip" {
 
 output "ssh_command" {
   description = "SSH Command to access the instance directly"
-  value       = "ssh -i ../../ansible/id_rsa ubuntu@${aws_instance.web.public_ip}"
+  #value       = "ssh -i ../../ansible/id_rsa ubuntu@${aws_instance.web.public_ip}"
+  value       = "ssh -i ../../ansible/id_rsa -p 2200 ubuntu@192.168.1.33"
 }
 
 output "app_url" {

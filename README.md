@@ -244,3 +244,27 @@ docker compose -f docker-compose-jenkins.yml up -d
 ## 👤 Author
 - **Shahid** — Cloud & DevOps Enthusiast
 - Questions, feedback, or suggestions are always welcome!
+
+
+##
+root@floci-cloud:/opt/floci# ss -tlnp | grep 2200
+root@floci-cloud:/opt/floci# nc -zv 127.0.0.1 2200
+docker exec floci-aws-ec2-i-a3da05b90b1b872cc sh -c 'ps aux | grep [s]shd; which sshd'
+1. Start sshd in the container:
+
+bash
+docker exec floci-aws-ec2-i-a3da05b90b1b872cc sh -c 'mkdir -p /run/sshd && ssh-keygen -A && /usr/sbin/sshd && ps aux | grep [s]shd'
+
+2. Authorize your key. On your PC (WSL), print the public key derived from your private key: ssh-keygen -y -f ansible/id_rsa
+
+Then on the LXC, paste that output into:
+
+docker exec floci-aws-ec2-i-a3da05b90b1b872cc sh -c 'mkdir -p /root/.ssh && chmod 700 /root/.ssh && echo "PASTE_PUBLIC_KEY_HERE" >> /root/.ssh/authorized_keys && chmod 600 /root/.ssh/authorized_keys'
+
+3. Check root login is permitted:
+docker exec floci-aws-ec2-i-a3da05b90b1b872cc grep -E '^(PermitRootLogin|PubkeyAuthentication)' /etc/ssh/sshd_config
+
+If PermitRootLogin is no, change it to prohibit-password and restart sshd (pkill sshd; /usr/sbin/sshd).
+
+4. Retry from your PC:
+ssh -i ansible/id_rsa -p 2200 root@192.168.1.33
